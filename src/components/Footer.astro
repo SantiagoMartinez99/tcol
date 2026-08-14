@@ -1,16 +1,17 @@
 ---
-
+import { Image } from 'astro:assets';
+import logoPositivo from '../assets/LOGO_TCOL_POSITIVO.svg';
 ---
 
 <footer>
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <img
-          src="src/assets/LOGO_TCOL_POSITIVO.svg"
+        <Image
+          src={logoPositivo}
           alt="Icono"
-          width="180"
-          height="100"
+          width={180}
+          height={100}
         />
         <p>
           Comunidad independiente de Tetris en Colombia. Torneos, ranking y wiki

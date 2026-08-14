@@ -1,15 +1,16 @@
 ---
-
+import { Image } from 'astro:assets';
+import logoRojo from '../assets/LOGO_TCOL_ROJO.jpg';
 ---
 
 <header id="header">
   <div class="wrap nav">
     <a href="#inicio">
-      <img
-        src="src/assets/LOGO_TCOL_ROJO.jpg"
+      <Image
+        src={logoRojo}
         alt="Icono"
-        width="180"
-        height="100"
+        width={180}
+        height={100}
       />
     </a>
     <button class="navtoggle" id="navToggle" aria-label="Abrir menú">
