@@ -1,0 +1,273 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+  grid: string[];
+  hold?: string;
+  next?: string[];
+  cols?: number;
+  caption?: string;
+}
+
+const { title, subtitle, grid = [], hold, next = [], cols = 10, caption } = Astro.props;
+
+const formattedGrid = grid.map(row => {
+  const chars = row.split('');
+  while (chars.length < cols) chars.push('_');
+  return chars.slice(0, cols);
+});
+
+const getPieceClass = (char: string) => {
+  const uppercaseChar = char.toUpperCase();
+  switch (uppercaseChar) {
+    case 'I': return 'tile-i';
+    case 'J': return 'tile-j';
+    case 'L': return 'tile-l';
+    case 'O': return 'tile-o';
+    case 'S': return 'tile-s';
+    case 'T': return 'tile-t';
+    case 'Z': return 'tile-z';
+    case 'G': case 'X': return 'tile-g';
+    case '*': return 'tile-ghost';
+    default: return 'tile-empty';
+  }
+};
+---
+
+<div class="tetris-board-card">
+  {title && (
+    <div class="board-header">
+      <h4 class="board-title">{title}</h4>
+      {subtitle && <span class="board-subtitle">{subtitle}</span>}
+    </div>
+  )}
+
+  <div class="board-layout">
+    {hold && (
+      <div class="side-panel hold-panel">
+        <span class="panel-label">HOLD</span>
+        <div class="mini-piece">
+          <span class={`piece-badge ${getPieceClass(hold)}`}>{hold}</span>
+        </div>
+      </div>
+    )}
+
+    <div class="board-matrix">
+      {formattedGrid.map((row, rIdx) => (
+        <div class="matrix-row">
+          {row.map((cell, cIdx) => (
+            <div 
+              class={`matrix-cell ${getPieceClass(cell)}`} 
+              title={`Fila ${rIdx + 1}, Col ${cIdx + 1}: ${cell}`}
+            >
+              {cell !== '_' && cell !== '.' && cell !== '*' && <span class="cell-label">{cell}</span>}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    {next && next.length > 0 && (
+      <div class="side-panel next-panel">
+        <span class="panel-label">NEXT</span>
+        <div class="next-list">
+          {next.map(p => (
+            <div class="mini-piece">
+              <span class={`piece-badge ${getPieceClass(p)}`}>{p}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+
+  {caption && <p class="board-caption">{caption}</p>}
+</div>
+
+<style>
+  .tetris-board-card {
+    background: var(--ink);
+    color: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 6px 6px 0 rgba(22, 19, 17, 0.4);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    font-family: "JetBrains Mono", monospace;
+    max-width: 100%;
+    margin: 12px 0;
+  }
+
+  .board-header {
+    text-align: center;
+  }
+
+  .board-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--yellow);
+    letter-spacing: -0.01em;
+  }
+
+  .board-subtitle {
+    font-size: 12px;
+    color: #a8a090;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .board-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .side-panel {
+    background: rgba(248, 243, 224, 0.05);
+    border: 2px solid rgba(248, 243, 224, 0.15);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .panel-label {
+    font-size: 10px;
+    font-weight: 900;
+    color: #a8a090;
+    letter-spacing: 0.1em;
+  }
+
+  .next-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .piece-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 13px;
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .board-matrix {
+    display: flex;
+    flex-direction: column;
+    background: #0d0b0a;
+    border: 3px solid rgba(248, 243, 224, 0.3);
+    border-radius: 8px;
+    padding: 4px;
+    gap: 2px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+  }
+
+  .matrix-row {
+    display: flex;
+    gap: 2px;
+  }
+
+  .matrix-cell {
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    transition: transform 0.1s ease;
+  }
+
+  .matrix-cell:hover {
+    transform: scale(1.15);
+    z-index: 2;
+  }
+
+  .cell-label {
+    opacity: 0.4;
+    color: #000;
+    user-select: none;
+  }
+
+  /* Piece Tile Colors */
+  .tile-empty {
+    background: rgba(248, 243, 224, 0.04);
+    border: 1px solid rgba(248, 243, 224, 0.05);
+  }
+
+  .tile-i {
+    background: #00d2ff;
+    border: 2px solid #0099cc;
+    color: #003344;
+  }
+
+  .tile-j {
+    background: #2962ff;
+    border: 2px solid #0039cb;
+    color: #ffffff;
+  }
+
+  .tile-l {
+    background: #ff9100;
+    border: 2px solid #c56200;
+    color: #3d1c00;
+  }
+
+  .tile-o {
+    background: #ffea00;
+    border: 2px solid #c7b800;
+    color: #3d3700;
+  }
+
+  .tile-s {
+    background: #00e676;
+    border: 2px solid #00a152;
+    color: #003314;
+  }
+
+  .tile-t {
+    background: #d500f9;
+    border: 2px solid #9e00c5;
+    color: #ffffff;
+  }
+
+  .tile-z {
+    background: #ff1744;
+    border: 2px solid #b20024;
+    color: #ffffff;
+  }
+
+  .tile-g {
+    background: #616161;
+    border: 2px solid #373737;
+    color: #e0e0e0;
+  }
+
+  .tile-ghost {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+  }
+
+  .board-caption {
+    margin: 0;
+    font-size: 13px;
+    color: #cfc8ba;
+    text-align: center;
+    max-width: 280px;
+    line-height: 1.4;
+  }
+</style>

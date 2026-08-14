@@ -1,0 +1,24 @@
+---
+import StatsTable from "./StatsTable.jsx";
+import { getLeaderboardByCountry } from "../services/tetrio.js";
+
+// Pre-cargar datos del servidor durante la generación estática/SSR de Astro
+const initialLeague = await getLeaderboardByCountry('league', 'CO', 10);
+const initialXp = await getLeaderboardByCountry('xp', 'CO', 10);
+---
+
+<section class="stats-section" id="estadisticas">
+  <div class="wrap">
+    <span class="sec-tag">Estadísticas</span>
+    <h2 class="sec-title">
+      El ranking de Colombia en TETR.IO, actualizado en tiempo real.
+    </h2>
+    <p class="sec-desc">
+      Compara a los mejores jugadores del país por Tetra Rating (TR), XP, velocidad
+      (PPS), ataques por minuto (APM) y porcentaje de victorias.
+    </p>
+
+    <!-- Pasa los datos pre-renderizados del servidor al componente React -->
+    <StatsTable initialLeague={initialLeague} initialXp={initialXp} client:load />
+  </div>
+</section>

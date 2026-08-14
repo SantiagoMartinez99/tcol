@@ -1,0 +1,107 @@
+---
+import TetrisBoard from "./TetrisBoard.astro";
+
+const tki3OpenerDemo = [
+  "__________",
+  "__________",
+  "__________",
+  "__________",
+  "_______J__",
+  "L__ZZ__JJJ",
+  "L___ZZSSOO",
+  "LL_IIIISOO",
+];
+
+const dtCannonDemo = [
+  "__________",
+  "__LL______",
+  "___L______",
+  "JJ_LT_____",
+  "J__TTT____",
+  "J___SSIZZ_",
+  "OO_SSLIJZZ",
+  "OO_LLLIJJJ",
+];
+---
+
+<section id="wiki">
+  <div class="wrap">
+    <span class="sec-tag">Wiki TCOL</span>
+    <h2 class="sec-title">Aprende del amateur al competitivo.</h2>
+    <p class="sec-desc">
+      Guías escritas por la comunidad inspiradas en las mejores fuentes
+      (four.lol): openers, finesse, control de piezas y glosario.
+    </p>
+
+    <div
+      style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin: 32px 0;"
+    >
+      <TetrisBoard
+        title="TKI"
+        grid={tki3OpenerDemo}
+        caption="TKI: La apertura más confiable en Tetris moderno para un T-Spin Double temprano con transiciones limpias."
+      />
+
+      <TetrisBoard
+        title="DT Cannon"
+        grid={dtCannonDemo}
+        caption="DT Cannon: Configuración icónica de 2 bolsas que encadena T-Spin Double + T-Spin Triple enviando 11 líneas de basura."
+      />
+    </div>
+
+    <div class="wiki-grid">
+      <div class="wiki-card c1">
+        <div>
+          <div class="piece-badge">T</div>
+          <h4>Openers</h4>
+          <p>
+            DT Cannon, TKI, Fortress: cuándo usar cada apertura y cómo
+            encadenarla con tu build.
+          </p>
+        </div>
+        <span class="go">Leer guía →</span>
+      </div>
+      <div class="wiki-card c2">
+        <div>
+          <div class="piece-badge">C</div>
+          <h4>Finesse</h4>
+          <p>
+            El camino más corto para mover cada pieza: menos inputs, más
+            velocidad real.
+          </p>
+        </div>
+        <span class="go">Leer guía →</span>
+      </div>
+      <div class="wiki-card c3">
+        <div>
+          <div class="piece-badge">O</div>
+          <h4>Controles</h4>
+          <p>
+            Configuración de DAS, ARR y soft drop recomendada según tu estilo de
+            juego.
+          </p>
+        </div>
+        <span class="go">Leer guía →</span>
+      </div>
+      <div class="wiki-card c4">
+        <div>
+          <div class="piece-badge">L</div>
+          <!-- <h4>Glosario</h4> -->
+          <p>
+            PPS, APM, back-to-back, perfect clear: todos los términos de la
+            escena explicados.
+          </p>
+        </div>
+        <span class="go">Leer guía →</span>
+      </div>
+    </div>
+
+    <div class="wiki-more">
+      <p style="margin:0; font-size:14px; color:#5a5148;">
+        ¿Sabes de un opener o técnica que falta? La wiki la mantiene la
+        comunidad.
+      </p>
+      <a href="#" class="btn">Proponer un artículo</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+
+---
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#inicio">
+      <img
+        src="src/assets/LOGO_TCOL_ROJO.jpg"
+        alt="Icono"
+        width="180"
+        height="100"
+      />
+    </a>
+    <button class="navtoggle" id="navToggle" aria-label="Abrir menú">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M3 6h18M3 12h18M3 18h18"
+          stroke="#161311"
+          stroke-width="2.4"
+          stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <nav class="navlinks" id="navLinks">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#torneos">Torneos</a>
+      <a href="#estadisticas">Estadísticas</a>
+      <!-- <a href="#wiki">Wiki</a> -->
+      <a href="#comunidad">Comunidad</a>
+      <a href="https://discord.gg/8nHJPEhw4G" target="_blank" class="btn"
+        >Únete al Discord</a
+      >
+    </nav>
+  </div>
+</header>
+
+<script>
+  // header shadow on scroll
+  const header = document.getElementById("header");
+  window.addEventListener("scroll", () => {
+    header?.classList.toggle("scrolled", window.scrollY > 8);
+  });
+
+  // mobile nav
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+  navToggle?.addEventListener("click", () =>
+    navLinks?.classList.toggle("open"),
+  );
+  navLinks
+    ?.querySelectorAll("a")
+    .forEach((a) =>
+      a.addEventListener("click", () => navLinks?.classList.remove("open")),
+    );
+</script>
